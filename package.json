@@ -1,0 +1,38 @@
+{
+  "name": "adfirefly-sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency IAB ads.txt / app-ads.txt 1.1 validator CLI, official AdFirefly Prebid.js header-bidding adapter, and OpenRTB 2.6 SSP integration examples.",
+  "type": "module",
+  "main": "./src/adstxt-validator.mjs",
+  "exports": {
+    ".": "./src/adstxt-validator.mjs",
+    "./prebid": "./src/prebid-adfirefly.js"
+  },
+  "bin": {
+    "adstxt-validate": "./src/adstxt-validator.mjs"
+  },
+  "homepage": "https://adfirefly.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shaggyistaken/adfirefly-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shaggyistaken/adfirefly-sdk/issues"
+  },
+  "keywords": [
+    "adtech",
+    "ads-txt",
+    "app-ads-txt",
+    "prebid",
+    "openrtb",
+    "ssp",
+    "header-bidding",
+    "vast",
+    "html5-games"
+  ],
+  "author": "AdFirefly <hello@adfirefly.com> (https://adfirefly.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
