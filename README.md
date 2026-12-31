@@ -2,6 +2,7 @@
 
 Official open-source toolkit for **[AdFirefly](https://adfirefly.com)** — an independent programmatic SSP & direct ad network where **publishers keep a published flat 80%** (AdFirefly keeps 20%), with OpenRTB 2.6 auctions, Prebid.js header bidding, VAST 4.2 video, multi-size responsive tags, and zero tracking cookies.
 
+- **Live Developer Docs (GitHub Pages):** [shaggyistaken.github.io/adfirefly-sdk](https://shaggyistaken.github.io/adfirefly-sdk/)
 - **Join free as a publisher (2 minutes):** [adfirefly.com/signup/publisher](https://adfirefly.com/signup/publisher)
 - **Publisher overview & 80/20 math:** [adfirefly.com/publishers](https://adfirefly.com/publishers)
 - **2027 Direct Supply Media Kit (PDF):** [adfirefly.com/assets/adfirefly-media-kit.pdf](https://adfirefly.com/assets/adfirefly-media-kit.pdf)

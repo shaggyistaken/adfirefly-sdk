@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IAB ads.txt 1.1 &amp; sellers.json 1.0 Guide | AdFirefly SDK</title>
+  <meta name="description" content="How to configure IAB Tech Lab ads.txt 1.1, app-ads.txt, OWNERDOMAIN, and 1-hop DIRECT sellers.json records for higher programmatic fill and fewer supply-path hops.">
+  <link rel="canonical" href="https://shaggyistaken.github.io/adfirefly-sdk/ads-txt-guide.html">
+  <link rel="stylesheet" href="./docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "IAB ads.txt 1.1 and sellers.json 1.0 Implementation Guide",
+    "url": "https://shaggyistaken.github.io/adfirefly-sdk/ads-txt-guide.html",
+    "publisher": { "@type": "Organization", "name": "AdFirefly", "url": "https://adfirefly.com/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap nav-row">
+      <a class="brand" href="./index.html">Ad<span>Firefly</span> Docs</a>
+      <nav class="top-nav" aria-label="Documentation navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./ads-txt-guide.html" aria-current="page">ads.txt &amp; sellers.json</a>
+        <a href="./prebid-header-bidding.html">Prebid &amp; /tag.js</a>
+        <a href="./openrtb-26-dsp.html">OpenRTB 2.6 DSPs</a>
+        <a href="./free-adtech-tools.html">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <span class="eyebrow">Supply Transparency</span>
+    <h1>IAB <code>ads.txt</code> 1.1 &amp; <code>sellers.json</code> 1.0 Guide</h1>
+    <p class="lead">
+      Every programmatic DSP cross-checks a publisher's <code>/ads.txt</code> against the SSP's public <code>/sellers.json</code> before placing a bid. Clean, 1-hop <code>DIRECT</code> authorization prevents dropped bids and ad-spoofing blocks.
+    </p>
+
+    <h2>Minimal Valid <code>ads.txt</code> Entry for AdFirefly</h2>
+    <pre><code>OWNERDOMAIN=yourdomain.com
+CONTACT=ads@yourdomain.com
+adfirefly.com, YOUR_PUB_ID, DIRECT</code></pre>
+    <p>Replace <code>YOUR_PUB_ID</code> with the ID shown in your <a href="https://adfirefly.com/dashboard/sites">AdFirefly publisher console</a> after signing up at <a href="https://adfirefly.com/signup/publisher">adfirefly.com/signup/publisher</a>.</p>
+
+    <h2>Common Mistakes Caught by Our Linter</h2>
+    <ul class="clean">
+      <li><strong>Typo in relationship type:</strong> Using <code>Direct</code>, <code>DIRECT_SELLER</code>, or <code>RESELL</code> causes DSP crawlers to discard the line.</li>
+      <li><strong>Duplicate seller IDs:</strong> Repeating the same exchange domain and publisher ID as both <code>DIRECT</code> and <code>RESELLER</code> weakens buyer trust.</li>
+      <li><strong>Missing <code>OWNERDOMAIN</code> (ads.txt 1.1):</strong> Helps demand platforms match parent corporate ownership across portfolios.</li>
+      <li><strong>Stale reseller bloat:</strong> Remove dormant networks you no longer traffic so buyers see a tight, auditable supply path.</li>
+    </ul>
+
+    <div class="callout">
+      Want zero installs? Paste your file into our free, zero-upload <a href="https://adfirefly.com/ads-txt">browser IAB ads.txt 1.1 Validator</a> or read the interactive walkthrough in <a href="https://adfirefly.com/learn/ads-txt">AdFirefly's ads.txt guide</a>.
+    </div>
+
+    <h2>Verify Live Against <code>sellers.json</code></h2>
+    <p>AdFirefly publishes authorized seller entries publicly at <a href="https://adfirefly.com/sellers.json">https://adfirefly.com/sellers.json</a> and its own corporate domain record at <a href="https://adfirefly.com/ads.txt">https://adfirefly.com/ads.txt</a>.</p>
+    <p>Run the bundled CLI validator from <code>adfirefly-sdk</code>:</p>
+    <pre><code>node src/adstxt-validator.mjs ./ads.txt</code></pre>
+    <p>See full publisher economics (flat 80% keep, Net-45 programmatic / Net-15 direct, non-exclusive) on <a href="https://adfirefly.com/publishers">adfirefly.com/publishers</a>.</p>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./index.html">Docs Home</a>
+        <a href="https://adfirefly.com/">AdFirefly</a>
+        <a href="https://adfirefly.com/ads-txt">ads.txt Tool</a>
+        <a href="https://adfirefly.com/sellers.json">sellers.json</a>
+        <a href="https://adfirefly.com/publishers">Publishers</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

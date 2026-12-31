@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prebid.js &amp; Zero-CLS /tag.js Integration Guide | AdFirefly SDK</title>
+  <meta name="description" content="Integrate AdFirefly via async zero-CLS /tag.js, Prebid.js header bidding, React/Next.js, WordPress, or HTML5 browser games without hurting Core Web Vitals.">
+  <link rel="canonical" href="https://shaggyistaken.github.io/adfirefly-sdk/prebid-header-bidding.html">
+  <link rel="stylesheet" href="./docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Prebid.js and Zero-CLS Tag Integration Guide for AdFirefly",
+    "url": "https://shaggyistaken.github.io/adfirefly-sdk/prebid-header-bidding.html",
+    "publisher": { "@type": "Organization", "name": "AdFirefly", "url": "https://adfirefly.com/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap nav-row">
+      <a class="brand" href="./index.html">Ad<span>Firefly</span> Docs</a>
+      <nav class="top-nav" aria-label="Documentation navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./ads-txt-guide.html">ads.txt &amp; sellers.json</a>
+        <a href="./prebid-header-bidding.html" aria-current="page">Prebid &amp; /tag.js</a>
+        <a href="./openrtb-26-dsp.html">OpenRTB 2.6 DSPs</a>
+        <a href="./free-adtech-tools.html">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <span class="eyebrow">Publisher Integration</span>
+    <h1>Prebid.js &amp; Zero-CLS <code>/tag.js</code> Integration</h1>
+    <p class="lead">
+      Add AdFirefly alongside AdSense, Mediavine, or existing header bidding wrappers with zero exclusivity and reserved slot heights to protect <a href="https://adfirefly.com/speed">Core Web Vitals and CLS = 0</a>.
+    </p>
+
+    <h2>1. Async Responsive Display / Native Tag</h2>
+    <pre><code>&lt;ins class="adfirefly-slot"
+  data-publisher="YOUR_PUB_ID"
+  data-slot="in-article"
+  data-size="728x90,300x250"
+  data-floor="0.50"&gt;&lt;/ins&gt;
+&lt;script async src="https://adfirefly.com/tag.js"&gt;&lt;/script&gt;</code></pre>
+
+    <h2>2. Prebid.js Header Bidding Adapter</h2>
+    <p>Load the live adapter from <code>https://adfirefly.com/prebid-adfirefly.js</code> or bundle <code>src/prebid-adfirefly.js</code> from the <a href="https://github.com/shaggyistaken/adfirefly-sdk">GitHub repository</a>:</p>
+    <pre><code>&lt;script async src="https://adfirefly.com/prebid-adfirefly.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  pbjs.que.push(function () {
+    pbjs.addAdUnits([{
+      code: 'in-article',
+      mediaTypes: { banner: { sizes: [[300, 250], [728, 90]] } },
+      bids: [{
+        bidder: 'adfirefly',
+        params: { publisherId: 'YOUR_PUB_ID', slot: 'in-article', floor: 0.50 }
+      }]
+    }]);
+  });
+&lt;/script&gt;</code></pre>
+
+    <h2>3. Stack-Specific Kits Included in <code>adfirefly-sdk</code></h2>
+    <ul class="clean">
+      <li><strong>React / Next.js:</strong> <code>integrations/react/AdFireflySlot.jsx</code> — App Router and Pages friendly client component.</li>
+      <li><strong>WordPress:</strong> <code>integrations/wordpress/adfirefly-ads.php</code> — <code>[adfirefly pub="YOUR_PUB_ID" slot="in-article" size="728x90,300x250"]</code> shortcode.</li>
+      <li><strong>HTML5 Browser Games:</strong> <code>integrations/html5-games/README.md</code> — Side rails, leaderboards, mobile anchor, VAST 4.2 video pauses, and direct-sponsor footer links.</li>
+    </ul>
+
+    <h2>Plan Your Layout &amp; Revenue</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>12 Moving Ad Formats</h3>
+        <p>Preview display, sticky anchor, native, and video formats and check size limits before deploying.</p>
+        <a class="card-link" href="https://adfirefly.com/formats">adfirefly.com/formats →</a>
+      </div>
+      <div class="card">
+        <h3>Placement Previewer</h3>
+        <p>Test where ad slots sit on mobile and desktop articles to avoid covering primary content.</p>
+        <a class="card-link" href="https://adfirefly.com/placements">adfirefly.com/placements →</a>
+      </div>
+      <div class="card">
+        <h3>RPM Worksheet (80% Split)</h3>
+        <p>Model monthly publisher earnings from real sessions, ad slots, fill rate, and CPM.</p>
+        <a class="card-link" href="https://adfirefly.com/earnings">adfirefly.com/earnings →</a>
+      </div>
+    </div>
+    <p>Comparing networks first? Check our side-by-side thresholds at <a href="https://adfirefly.com/compare">adfirefly.com/compare</a>.</p>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./index.html">Docs Home</a>
+        <a href="https://adfirefly.com/publishers">Publishers</a>
+        <a href="https://adfirefly.com/formats">Formats</a>
+        <a href="https://adfirefly.com/placements">Placements</a>
+        <a href="https://adfirefly.com/speed">Speed &amp; CLS</a>
+        <a href="https://adfirefly.com/earnings">Earnings</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

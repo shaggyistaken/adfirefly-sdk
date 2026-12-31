@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenRTB 2.6 DSP Spec, schain &amp; VAST 4.2 | AdFirefly SDK</title>
+  <meta name="description" content="Demand partner technical specification for AdFirefly's OpenRTB 2.6 first-price auctions, 1-hop DIRECT SupplyChain (schain 1.0), VAST 4.2 video, and self-serve DSP onboarding.">
+  <link rel="canonical" href="https://shaggyistaken.github.io/adfirefly-sdk/openrtb-26-dsp.html">
+  <link rel="stylesheet" href="./docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "AdFirefly OpenRTB 2.6 DSP and VAST 4.2 Specification",
+    "url": "https://shaggyistaken.github.io/adfirefly-sdk/openrtb-26-dsp.html",
+    "publisher": { "@type": "Organization", "name": "AdFirefly", "url": "https://adfirefly.com/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap nav-row">
+      <a class="brand" href="./index.html">Ad<span>Firefly</span> Docs</a>
+      <nav class="top-nav" aria-label="Documentation navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./ads-txt-guide.html">ads.txt &amp; sellers.json</a>
+        <a href="./prebid-header-bidding.html">Prebid &amp; /tag.js</a>
+        <a href="./openrtb-26-dsp.html" aria-current="page">OpenRTB 2.6 DSPs</a>
+        <a href="./free-adtech-tools.html">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <span class="eyebrow">Demand Partner / DSP Specification</span>
+    <h1>OpenRTB 2.6, <code>schain</code> 1.0 &amp; VAST 4.2</h1>
+    <p class="lead">
+      AdFirefly connects DSPs directly to curated HTML5 browser games and independent web publishers over transparent first-price OpenRTB 2.6 auctions with 1-hop <code>DIRECT</code> SupplyChain metadata and pre-bid bot filtering.
+    </p>
+
+    <h2>Auction Parameters</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Protocol</td>
+          <td>OpenRTB 2.6 (JSON over HTTPS, first-price <code>at: 1</code>)</td>
+        </tr>
+        <tr>
+          <td>Auction Endpoints</td>
+          <td><code>POST https://adfirefly.com/hb/bid</code> and <code>POST https://adfirefly.com/openrtb2/auction</code></td>
+        </tr>
+        <tr>
+          <td>Video Support</td>
+          <td>VAST 4.2 endpoint at <code>GET https://adfirefly.com/vast</code> with <code>&lt;Impression&gt;</code> &amp; clearing macros</td>
+        </tr>
+        <tr>
+          <td>Supply Path</td>
+          <td>1-hop <code>DIRECT</code> in <a href="https://adfirefly.com/sellers.json">sellers.json</a> &amp; <code>source.ext.schain</code></td>
+        </tr>
+        <tr>
+          <td>Machine-Readable Spec</td>
+          <td><a href="https://adfirefly.com/.well-known/adfirefly-ssp.json">/.well-known/adfirefly-ssp.json</a></td>
+        </tr>
+        <tr>
+          <td>Publisher Revenue Split</td>
+          <td>Published flat 80% publisher / 20% AdFirefly (<code>rev_share_bps = 8000</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Sample 1-Hop <code>DIRECT</code> SupplyChain Object</h2>
+    <pre><code>{
+  "source": {
+    "ext": {
+      "schain": {
+        "ver": "1.0",
+        "complete": 1,
+        "nodes": [
+          {
+            "asi": "adfirefly.com",
+            "sid": "pub-example",
+            "hp": 1
+          }
+        ]
+      }
+    }
+  }
+}</code></pre>
+
+    <h2>Interactive DSP Validator &amp; Self-Serve Onboarding</h2>
+    <ul class="clean">
+      <li><strong>Test a Bid Payload:</strong> Open <a href="https://adfirefly.com/dsp#validator">adfirefly.com/dsp#validator</a> to validate OpenRTB 2.6 requests/responses and inspect exact 80/20 clearing payouts in your browser.</li>
+      <li><strong>Connect a DSP Seat:</strong> Submit your OpenRTB 2.6 bidder URL at <a href="https://adfirefly.com/dsp#onboard">adfirefly.com/dsp#onboard</a> or email <a href="mailto:hello@adfirefly.com">hello@adfirefly.com</a>.</li>
+      <li><strong>2027 Supply Media Kit:</strong> Download <a href="https://adfirefly.com/assets/adfirefly-media-kit.pdf">adfirefly-media-kit.pdf</a> for verified request volume, pre-bid bot drop rates, and floor benchmarks.</li>
+    </ul>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./index.html">Docs Home</a>
+        <a href="https://adfirefly.com/dsp">DSP Portal</a>
+        <a href="https://adfirefly.com/dsp#validator">Bid Validator</a>
+        <a href="https://adfirefly.com/dsp#onboard">DSP Onboarding</a>
+        <a href="https://adfirefly.com/sellers.json">sellers.json</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

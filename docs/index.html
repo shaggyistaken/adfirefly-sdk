@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AdFirefly SDK & Open Programmatic SSP Documentation</title>
+  <meta name="description" content="Official developer documentation for AdFirefly — an independent 80/20 programmatic SSP and self-serve direct ad network with OpenRTB 2.6, Prebid.js, VAST 4.2, and zero-CLS tags.">
+  <link rel="canonical" href="https://shaggyistaken.github.io/adfirefly-sdk/">
+  <link rel="stylesheet" href="./docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "adfirefly-sdk",
+    "description": "Official open-source SDK, Prebid.js adapter, React/WordPress/HTML5 game integration kits, and IAB ads.txt 1.1 validator for AdFirefly.",
+    "url": "https://shaggyistaken.github.io/adfirefly-sdk/",
+    "codeRepository": "https://github.com/shaggyistaken/adfirefly-sdk",
+    "license": "https://opensource.org/licenses/MIT",
+    "programmingLanguage": ["JavaScript", "PHP"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "AdFirefly",
+      "url": "https://adfirefly.com/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap nav-row">
+      <a class="brand" href="./index.html">Ad<span>Firefly</span> Docs</a>
+      <nav class="top-nav" aria-label="Documentation navigation">
+        <a href="./index.html" aria-current="page">Overview</a>
+        <a href="./ads-txt-guide.html">ads.txt &amp; sellers.json</a>
+        <a href="./prebid-header-bidding.html">Prebid &amp; /tag.js</a>
+        <a href="./openrtb-26-dsp.html">OpenRTB 2.6 DSPs</a>
+        <a href="./free-adtech-tools.html">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Open-Source SDK · v1.1.0 · MIT License</span>
+      <h1>AdFirefly SDK &amp; Programmatic Exchange Docs</h1>
+      <p class="lead">
+        Technical guides for integrating <a href="https://adfirefly.com/">AdFirefly</a> — an independent programmatic SSP and self-serve direct ad network for websites and HTML5 browser games. Publishers keep a published flat <strong>80%</strong> share (20% exchange fee), with 1-hop <code>DIRECT</code> supply in <code>sellers.json</code>, OpenRTB 2.6, Prebid.js, and VAST 4.2 video.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://adfirefly.com/publishers">Publisher Overview (80/20 Split)</a>
+        <a class="btn btn-ghost" href="https://adfirefly.com/dsp">OpenRTB 2.6 DSP Portal</a>
+        <a class="btn btn-ghost" href="https://adfirefly.com/advertisers">Self-Serve Direct Ads</a>
+        <a class="btn btn-ghost" href="https://github.com/shaggyistaken/adfirefly-sdk">GitHub Repository</a>
+      </div>
+    </section>
+
+    <h2>Documentation Guides</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>IAB ads.txt 1.1 &amp; sellers.json 1.0</h3>
+        <p>Authorize your domain cleanly, avoid duplicate RESELLER bloat, and verify 1-hop DIRECT supply against our live sellers list.</p>
+        <a class="card-link" href="./ads-txt-guide.html">Read ads.txt guide →</a>
+      </article>
+      <article class="card">
+        <h3>Prebid.js &amp; Zero-CLS /tag.js</h3>
+        <p>Drop-in async tags, React/Next.js components, WordPress shortcodes, and HTML5 game placements built for CLS = 0.</p>
+        <a class="card-link" href="./prebid-header-bidding.html">Read integration guide →</a>
+      </article>
+      <article class="card">
+        <h3>OpenRTB 2.6, schain &amp; VAST 4.2</h3>
+        <p>First-price auction specification, live bid validator, SupplyChain metadata, and self-serve DSP seat onboarding.</p>
+        <a class="card-link" href="./openrtb-26-dsp.html">Read DSP spec →</a>
+      </article>
+      <article class="card">
+        <h3>Free Browser AdTech Utilities</h3>
+        <p>Zero-signup calculators (CPM, eCPM, RPM, CPA, lift), banner maker, creative spec checker, and network minimums matcher.</p>
+        <a class="card-link" href="./free-adtech-tools.html">Browse free tools →</a>
+      </article>
+    </div>
+
+    <h2>Live Exchange Endpoints</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>Purpose</th>
+          <th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>GET /sellers.json</code></td>
+          <td>IAB Tech Lab 1.0 authorized DIRECT sellers list</td>
+          <td><a href="https://adfirefly.com/sellers.json">adfirefly.com/sellers.json</a></td>
+        </tr>
+        <tr>
+          <td><code>GET /ads.txt</code></td>
+          <td>Corporate domain seller authorization record</td>
+          <td><a href="https://adfirefly.com/ads.txt">adfirefly.com/ads.txt</a></td>
+        </tr>
+        <tr>
+          <td><code>GET /.well-known/adfirefly-ssp.json</code></td>
+          <td>Machine-readable OpenRTB 2.6 SSP capabilities JSON</td>
+          <td><a href="https://adfirefly.com/.well-known/adfirefly-ssp.json">adfirefly-ssp.json</a></td>
+        </tr>
+        <tr>
+          <td><code>GET /llms.txt</code> &amp; <code>/llms-full.txt</code></td>
+          <td>AI-readable concise and full platform manifests</td>
+          <td><a href="https://adfirefly.com/llms.txt">llms.txt</a> · <a href="https://adfirefly.com/llms-full.txt">llms-full.txt</a></td>
+        </tr>
+        <tr>
+          <td><code>GET /assets/adfirefly-media-kit.pdf</code></td>
+          <td>2027 Direct Supply Executive Media Kit (PDF)</td>
+          <td><a href="https://adfirefly.com/assets/adfirefly-media-kit.pdf">Download PDF</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Commercial Terms at a Glance</h2>
+    <ul class="clean">
+      <li><strong>Revenue Split:</strong> Flat 80% publisher / 20% AdFirefly exchange fee (<code>rev_share_bps = 8000</code>), non-exclusive.</li>
+      <li><strong>Direct Advertisers:</strong> Self-serve campaigns start at <strong>$50 total</strong> ($10/day minimum) via Stripe Checkout at <a href="https://adfirefly.com/dashboard/campaigns/new">adfirefly.com/dashboard/campaigns/new</a>.</li>
+      <li><strong>Publisher Payouts:</strong> $50 minimum balance; Net-45 programmatic / Net-15 direct via Wise, PayPal, ACH, or wire.</li>
+      <li><strong>Contact:</strong> <a href="mailto:hello@adfirefly.com">hello@adfirefly.com</a> · <a href="https://www.linkedin.com/company/adfirefly/">AdFirefly on LinkedIn</a></li>
+    </ul>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="https://adfirefly.com/">AdFirefly Home</a>
+        <a href="https://adfirefly.com/publishers">Publishers</a>
+        <a href="https://adfirefly.com/advertisers">Advertisers</a>
+        <a href="https://adfirefly.com/dsp">DSPs</a>
+        <a href="https://adfirefly.com/ads-txt">ads.txt Validator</a>
+        <a href="https://adfirefly.com/calculators">Calculators</a>
+        <a href="https://adfirefly.com/earnings">RPM Worksheet</a>
+        <a href="https://adfirefly.com/compare">Compare Networks</a>
+      </div>
+      <p>MIT Licensed documentation by <a href="https://adfirefly.com/">AdFirefly</a>. Source hosted on <a href="https://github.com/shaggyistaken/adfirefly-sdk">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

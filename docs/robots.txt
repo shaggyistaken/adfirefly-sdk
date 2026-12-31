@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shaggyistaken.github.io/adfirefly-sdk/sitemap.xml
