@@ -82,6 +82,11 @@ Load the live adapter from `https://adfirefly.com/prebid-adfirefly.js` (or bundl
 - **[OpenRTB 2.6 DSP Specs & Live Bid Validator](https://adfirefly.com/dsp)** — direct 1-hop `DIRECT` supply documentation
 - **[sellers.json](https://adfirefly.com/sellers.json)** — public IAB Tech Lab 1.0 authorized sellers file
 
+## Companion Open-Source Packages (MIT)
+
+- **[iab-ads-txt-tools](https://github.com/shaggyistaken/iab-ads-txt-tools)** ([docs](https://shaggyistaken.github.io/iab-ads-txt-tools/)) — standalone zero-dependency IAB Tech Lab `ads.txt` 1.1, `app-ads.txt` & `sellers.json` 1.0 linter and cross-validator (ESM + CLI).
+- **[openrtb-26-validator](https://github.com/shaggyistaken/openrtb-26-validator)** ([docs](https://shaggyistaken.github.io/openrtb-26-validator/)) — standalone zero-dependency OpenRTB 2.6 `BidRequest`/`BidResponse`, `SupplyChain` (`schain` 1.0) & VAST 4.2 validator + 80/20 clearing helper (ESM + CLI).
+
 ## License
 
 MIT © 2026 [AdFirefly](https://adfirefly.com) (`hello@adfirefly.com`)
