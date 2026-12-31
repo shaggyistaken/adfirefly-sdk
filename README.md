@@ -5,6 +5,7 @@ Official open-source toolkit for **[AdFirefly](https://adfirefly.com)** — an i
 - **Live Developer Docs (GitHub Pages):** [shaggyistaken.github.io/adfirefly-sdk](https://shaggyistaken.github.io/adfirefly-sdk/)
 - **Join free as a publisher (2 minutes):** [adfirefly.com/signup/publisher](https://adfirefly.com/signup/publisher)
 - **Publisher overview & 80/20 math:** [adfirefly.com/publishers](https://adfirefly.com/publishers)
+- **HTML5 & Browser Game Ad Network (80% share):** [adfirefly.com/games](https://adfirefly.com/games)
 - **2027 Direct Supply Media Kit (PDF):** [adfirefly.com/assets/adfirefly-media-kit.pdf](https://adfirefly.com/assets/adfirefly-media-kit.pdf)
 
 ## What's Inside (`v1.1.0`)
